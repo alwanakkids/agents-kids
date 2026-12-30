@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fdf7ee">
+<title>فريق الوكلاء — كورسين للمبتدئين</title>
+<meta name="description" content="كورسين قصيرين بالعربي: يعني إيه وكيل، وإزاي يشتغل لوحده، وإزاي فريق وكلاء يشتغل مع بعض.">
+<style>:root{
+  --bg:#fdf7ee;
+  --card:#ffffff;
+  --ink:#1c2033;
+  --muted:#6b7089;
+  --line:#ece4d8;
+  --orange:#ff6b35;
+  --blue:#2f6bdb;
+  --green:#1ea672;
+  --purple:#7a4ddb;
+  --yellow:#ffc247;
+  --radius:20px;
+  --shadow:0 6px 24px rgba(28,32,51,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:18px;
+  line-height:1.85;
+  direction:rtl;
+  padding-bottom:90px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.4;margin:0}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(253,247,238,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.topbar .brand{font-weight:800;font-size:17px;display:flex;align-items:center;gap:6px}
+.topbar .brand span{font-size:20px}
+.topbar .spacer{flex:1}
+.iconbtn{
+  border:1px solid var(--line);background:#fff;border-radius:14px;
+  width:42px;height:42px;display:grid;place-items:center;font-size:18px;
+  color:var(--ink);
+}
+
+/* ---------- home ---------- */
+.hero{padding:26px 0 6px}
+.hero .kicker{color:var(--orange);font-weight:800;font-size:14px;letter-spacing:.4px}
+.hero h1{font-size:30px;font-weight:900;margin:6px 0 10px}
+.hero p{color:var(--muted);margin:0 0 6px}
+.demo-strip{
+  margin:18px 0 6px;background:linear-gradient(135deg,#fff2e4,#e9f0ff);
+  border:1px solid var(--line);border-radius:var(--radius);padding:16px;
+}
+.demo-strip b{display:block;margin-bottom:4px}
+.demo-strip .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;font-size:15px;font-weight:700;
+}
+.course-card{
+  display:block;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+  box-shadow:var(--shadow);margin:16px 0;transition:transform .12s ease;
+}
+.course-card:active{transform:scale(.99)}
+.course-card .num{
+  display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;
+  color:#fff;background:var(--blue);border-radius:999px;padding:4px 12px;
+}
+.course-card.c2 .num{background:var(--purple)}
+.course-card h2{font-size:22px;font-weight:900;margin:10px 0 4px}
+.course-card p{color:var(--muted);margin:0 0 12px;font-size:16px}
+.bar{height:10px;border-radius:999px;background:#eee6d9;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.progress-line{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+
+/* ---------- lesson ---------- */
+.crumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;padding:14px 0 0}
+.crumb a{color:var(--muted);text-decoration:none}
+.lesson-head{padding:8px 0 2px}
+.lesson-head h1{font-size:27px;font-weight:900;margin:6px 0 6px}
+.lesson-head .goal{
+  background:#eef4ff;border:1px solid #dbe6ff;border-radius:14px;
+  padding:10px 14px;font-size:16px;color:#25407a;
+}
+.lesson-head .goal b{color:#16326e}
+
+.block{margin:20px 0}
+.block p{margin:0 0 12px}
+.lead{font-size:19px}
+.big{font-size:22px;font-weight:900;line-height:1.6}
+.hl{background:linear-gradient(transparent 62%, #ffe9a8 62%);padding:0 2px;font-weight:700}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;
+}
+ul.clean li .e{font-size:20px;line-height:1.4}
+.callout{
+  border-radius:16px;padding:14px 16px;border:1px solid;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.callout .e{font-size:22px}
+.callout.tip{background:#eafaf1;border-color:#c9efdb}
+.callout.warn{background:#fff4e5;border-color:#ffe0b8}
+.callout.think{background:#f2eeff;border-color:#ddd2ff}
+.callout p:last-child{margin:0}
+
+/* demo shell */
+.demo{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px;margin:18px 0;
+}
+.demo .demo-title{display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px;margin-bottom:4px}
+.demo .demo-sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+.btn{
+  border:0;border-radius:14px;padding:12px 18px;font-weight:800;font-size:16px;
+  background:var(--ink);color:#fff;
+}
+.btn.orange{background:var(--orange)}
+.btn.blue{background:var(--blue)}
+.btn.green{background:var(--green)}
+.btn.purple{background:var(--purple)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.panel{background:#fbf7f0;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.panel h4{margin:0 0 6px;font-size:15px;color:var(--muted);font-weight:800}
+.step{
+  display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px;
+  animation:pop .25s ease;
+}
+.step .n{
+  flex:0 0 24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;
+  font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:3px;
+}
+.step.ok .n{background:var(--green)}
+.step.bad .n{background:var(--orange)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mono{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#0f1226;color:#d7e3ff;border-radius:12px;padding:12px;overflow:auto}
+.mono .k{color:#ffc247}
+
+/* options / quiz */
+.opt{
+  display:block;width:100%;text-align:right;background:#fff;border:2px solid var(--line);
+  border-radius:14px;padding:12px 14px;margin:8px 0;font-weight:700;font-size:16px;color:var(--ink);
+}
+.opt.pick{border-color:var(--blue);background:#eef4ff}
+.opt.right{border-color:var(--green);background:#eafaf1}
+.opt.wrong{border-color:#e05a4f;background:#fdeceb}
+.fb{border-radius:14px;padding:12px 14px;margin-top:10px;font-size:16px;display:none}
+.fb.show{display:block}
+.fb.good{background:#eafaf1;border:1px solid #c9efdb}
+.fb.bad{background:#fff4e5;border:1px solid #ffe0b8}
+
+/* lesson nav */
+.lessonnav{display:flex;gap:10px;margin:28px 0 10px}
+.lessonnav .btn{flex:1;text-align:center}
+.donebtn{width:100%;margin-top:10px}
+
+/* course list */
+.lessonlist{list-style:none;padding:0;margin:14px 0}
+.lessonlist li a{
+  display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:14px;margin:10px 0;text-decoration:none;color:inherit;
+}
+.lessonlist .st{
+  flex:0 0 34px;height:34px;border-radius:12px;background:#f3ece1;color:var(--muted);
+  display:grid;place-items:center;font-weight:900;font-size:15px;
+}
+.lessonlist .done .st{background:var(--green);color:#fff}
+.lessonlist .t{flex:1}
+.lessonlist .t b{display:block;font-size:17px}
+.lessonlist .t small{color:var(--muted);font-size:14px}
+
+/* tic tac toe */
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:12px auto}
+.ttt div{
+  aspect-ratio:1;border-radius:14px;background:#f6f0e6;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:34px;font-weight:900;
+}
+.ttt div.x{background:#eef4ff;color:var(--blue)}
+.ttt div.o{background:#f2eeff;color:var(--purple)}
+.ttt div.win{background:#eafaf1;color:var(--green);border-color:var(--green)}
+
+/* small grid of choices */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}}
+.pickable{
+  background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;
+  text-align:right;font-size:15px;font-weight:700;color:var(--ink);
+}
+.pickable.on{border-color:var(--green);background:#eafaf1}
+.pickable .e{font-size:18px;margin-inline-end:6px}
+
+/* certificate */
+.cert{
+  background:#fff;border:6px double var(--yellow);border-radius:20px;padding:26px 20px;
+  text-align:center;margin:20px 0;
+}
+.cert h2{font-size:26px;font-weight:900;margin:6px 0}
+.cert .name{font-size:24px;font-weight:900;color:var(--orange);margin:14px 0}
+.cert small{color:var(--muted)}
+input[type=text]{
+  width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);
+  font-family:inherit;font-size:17px;background:#fff;color:var(--ink);
+}
+.footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
+.badge{display:inline-block;background:#f3ece1;color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+</style>
+<style>
+@media print{
+  .topbar,.lessonnav,.donebtn,.footer,.crumb,.demo,.btnrow{display:none!important}
+  body{background:#fff}
+  .cert{border-color:#d4a017}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a href="#/" class="brand" style="text-decoration:none;color:inherit"><span>🤖</span> فريق الوكلاء</a>
+    <div class="spacer"></div>
+    <a href="#/cert" class="iconbtn" style="text-decoration:none" title="شهادتك">🏅</a>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<script>window.COURSES = [
+{
+  id: 'c1',
+  title: 'الوكيل الواحد',
+  sub: 'من الصفر: يعني إيه وكيل، وإزاي يشتغل لوحده',
+  icon: '🤖',
+  lessons: [
+    {
+      id: 'c1l1', n: 1, title: 'الشات مش وكيل',
+      short: 'الفرق بين حاجة بتكلمك وحاجة بتشتغل',
+      goal: 'في آخر الدرس هتعرف تفرّق بين برنامج بيجاوب، وبرنامج بيعمل.',
+      blocks: [
+        {t:'p', x:'اللي انت متعوّد عليه (زي الشات) شغله واحد: انت بتسأله، وهو بيرد عليك بكلام. سؤال ← جواب. خلاص كده.'},
+        {t:'p', x:'الوكيل حاجة تانية. الوكيل بياخد هدف، ويقسمه خطوات، ويعمل الخطوات واحدة واحدة، لحد ما يوصل، وبعدين يرجع يقولك عمل إيه.'},
+        {t:'big', x:'الشات بيقول. الوكيل بيعمل.'},
+        {t:'demo', id:'chatvsagent'},
+        {t:'p', x:'خد بالك من حاجة مهمة: الاتنين فيهم نفس الدماغ اللي بتفكر. الفرق مش في الذكاء، الفرق إن الوكيل عنده <b>إيدين</b> بيشتغل بيهم، و<b>حلقة</b> بيرجع فيها ويجرّب تاني.'},
+        {t:'list', items:[
+          ['💬','الشات: «بص على موقع القطر، فيه ميعاد الساعة ٧».'],
+          ['🦾','الوكيل: يفتح الموقع، يشوف المواعيد، يقارن السعر، يقولك «٧:١٠، ٤٥ جنيه، والرابط أهو».']
+        ]},
+        {t:'callout', kind:'tip', e:'🧠', x:'كل حاجة هتعملها في الكورس ده، انت بتعملها كل يوم من غير ما تسميها كده. الوكيل بس بيعملها بسرعة ومن غير ما ينسى.'},
+        {t:'quiz', q:'واحد بيقولك: «أنا عملت برنامج بيقول للناس مواعيد القطرات». ده وكيل ولا شات؟', opts:['شات، لأنه بس بيرد بكلام','وكيل، لأن فيه مواعيد','مش فارقة'], a:0, why:'لو البرنامج بيرد بمعلومة عنده خلاص، ده شات. الوكيل يبقى لما يروح يجيب المعلومة بنفسه ويقارن ويقرر.'}
+      ]
+    },
+    {
+      id: 'c1l2', n: 2, title: 'الوكيل بيبدأ بهدف',
+      short: 'الهدف الغامض بيضيّع الشغل',
+      goal: 'هتعرف تكتب هدف واضح، وتفرّقه عن هدف غامض.',
+      blocks: [
+        {t:'p', x:'الوكيل مبيعملش حاجة من غير هدف. الهدف هو أول سطر، ولو الهدف غامض، الشغل كله بيطلع غامض.'},
+        {t:'p', x:'الهدف الواضح فيه تلات حاجات: <b>إيه المطلوب بالظبط</b>، و<b>إمتى</b>، و<b>شكل النتيجة</b> اللي انت مستنيها.'},
+        {t:'list', items:[
+          ['🌫️','غامض: «ساعدني في مشروع المدرسة».'],
+          ['🎯','واضح: «جمع ٣ أفكار لمشروع علوم، كل فكرة فيها اسمها والأدوات اللي محتاجها، قبل يوم الخميس».']
+        ]},
+        {t:'demo', id:'goalbuilder'},
+        {t:'callout', kind:'warn', e:'⚠️', x:'لو انت نفسك مش عارف عايز إيه، الوكيل مش هيعرف. أول خطوة دايمًا: اقعد دقيقة واكتب الهدف.'},
+        {t:'p', x:'جرّب دلوقتي: خد أي طلب هتقوله لوكيل بكرة، واكتبه بالشكل التلاتي ده. هتلاقي نفسك بقت بتطلب أحسن من نص الناس.'},
+        {t:'quiz', q:'إيه أكتر هدف بيخلي الوكيل ينجح؟', opts:['«اعمل بحث»','«دوّر على ٣ مواقع بتشرح البراكين، وقولي كل موقع بيقول إيه في سطرين»','«ساعدني في العلوم»'], a:1, why:'الهدف التاني فيه المطلوب (٣ مواقع)، وشكل النتيجة (سطرين لكل موقع). ده اللي الوكيل يقدر يمشي عليه.'}
+      ]
+    },
+    {
+      id: 'c1l3', n: 3, title: 'الأدوات',
+      short: 'من غير أدوات، الوكيل دماغ من غير إيدين',
+      goal: 'هتعرف إيه الأداة، وإزاي تختار الأدوات الصح لمهمة.',
+      blocks: [
+        {t:'p', x:'الأداة هي حاجة الوكيل بيستخدمها عشان يعمل شغل في العالم الحقيقي: يفتح موقع، يحسب, يقرأ ملف, يكتب في جدول, يبعت رسالة, يشغّل آلة حاسبة.'},
+        {t:'p', x:'من غير أدوات، الوكيل يقدر بس يتكلم. زي واحد شايف الطريق من الشباك وبينصحك، بس مش نازل يمشي.'},
+        {t:'demo', id:'toolpicker'},
+        {t:'callout', kind:'think', e:'🤔', x:'قاعدة سهلة: كل فعل في الهدف («دوّر»، «احسب»، «ابعت»، «اكتب»)، وراه أداة لازم تكون موجودة.'},
+        {t:'p', x:'وفي حاجة اسمها <b>حدود الأدوات</b>: مش كل أداة مسموح. وكيل بيرد على رسايل المدرسة مش المفروض يكون عنده أداة تمسح ملفات. الحدود دي بتحمي من الكوارث.'},
+        {t:'quiz', q:'المهمة: «اعرف الجو بكرة وقرر إذا ننزل الملعب ولا لأ». إيه الأدوات اللي لازم تكون مع الوكيل؟', opts:['آلة حاسبة بس','أداة تجيب حالة الجو + أداة تقرا جدول مذاكرتك','أداة تفتح يوتيوب'], a:1, why:'محتاج مصدر للجو، ومحتاج يشوف جدولك. من غيرهم هيخمّن، والتخمين مش شغل.'}
+      ]
+    },
+    {
+      id: 'c1l4', n: 4, title: 'الحلقة',
+      short: 'فكّر، جرّب، شوف، عدّل',
+      goal: 'هتفهم ليه الوكيل بيكرر، وإمتى لازم يوقف.',
+      blocks: [
+        {t:'p', x:'الوكيل مبيشوفش النهاية من أول مرة. هو بيلف في حلقة من ٤ خطوات:'},
+        {t:'list', items:[
+          ['🧠','يفكّر: أنا محتاج إيه دلوقتي؟'],
+          ['🦾','يجرب: يستخدم أداة ويعمل خطوة.'],
+          ['👀','يشوف: النتيجة طلعت إيه؟ نفعت؟'],
+          ['🔁','يعدّل: لو نفعت، يكمّل. لو لأ، يغيّر الطريقة.']
+        ]},
+        {t:'demo', id:'loopdemo'},
+        {t:'p', x:'ولو فضل يلف ومش لاقي حاجة؟ لازم يعرف يوقف. الوكيل الشاطر عنده ٣ أسباب يوقف عندهم: <b>وصل</b>، <b>جرّب كتير ومفيش فايدة</b>، أو <b>محتاج يسأل حد</b>.'},
+        {t:'callout', kind:'warn', e:'🛑', x:'وكيل بيلف من غير حد أقصى للمحاولات = فلوس ووقت بيضيعوا. الحد الأقصى جزء من التصميم، مش رفاهية.'},
+        {t:'quiz', q:'الوكيل جرّب ٥ مرات يدور على صفحة المدرسة وكل مرة مفيش نتيجة. يعمل إيه؟', opts:['يكمل يجرّب ٥٠ مرة كمان','يوقف ويقولك «مش لاقي، محتاج منك اسم المدرسة بالظبط»','يقول «لقيتها» وهو مش لاقي'], a:1, why:'يوقف ويسأل. ده أذكى من اللف، وأصدق من الاختراع.'}
+      ]
+    },
+    {
+      id: 'c1l5', n: 5, title: 'التقرير',
+      short: '«خلصت» مش تقرير',
+      goal: 'هتعرف شكل التقرير اللي يخليك مرتاح ومش محتاج تسأل تاني.',
+      blocks: [
+        {t:'p', x:'أي وكيل في الآخر بيرجع بتقرير. والتقرير هو اللي بيحدد انت هتثق فيه ولا لأ.'},
+        {t:'p', x:'كلمة «خلصت» مش تقرير. التقرير الحقيقي فيه: <b>عملت إيه</b>، <b>لقيت إيه</b>، <b>منين</b> (الدليل)، و<b>إيه اللي لسه ناقص</b>.'},
+        {t:'demo', id:'reportpicker'},
+        {t:'callout', kind:'tip', e:'📌', x:'لاحظ حاجة: التقرير الكويس فيه رقم ورابط واسم. الحاجة اللي مش فيها دليل، مش ممكن تتأكد منها.'},
+        {t:'quiz', q:'إيه أحسن تقرير؟', opts:['«تمام، عملت اللي طلبته»','«لقيت ٣ أسعار: ٤٢٠، ٤٥٠، ٤٨٠ جنيه. الأرخص ٤٢٠ من موقع ب. الروابط أهي. سعر موقع ج مش واضح»','«مش عارف، حاولت»'], a:1, why:'فيه الأرقام، والأرخص، والدليل، وقال إيه اللي مش واضح. ده تقرير يخليك تقف وتقرر من غير ما تسأل تاني.'}
+      ]
+    },
+    {
+      id: 'c1l6', n: 6, title: 'وكيلين بيتكلموا',
+      short: 'التسليم من إيد لإيد',
+      goal: 'هتعرف إزاي وكيل يسلّم شغل لوكيل تاني من غير ما يضيع حاجة.',
+      blocks: [
+        {t:'p', x:'لما الشغل يكبر، وكيل واحد مش هيكفي. وقتها بيحصل <b>تسليم</b>: وكيل بيسيب مهمة لوكيل تاني.'},
+        {t:'p', x:'التسليم الغلط بيضيّع الشغل. التسليم الصح فيه ٣ حاجات: <b>المهمة</b> (عايز إيه بالظبط)، <b>اللي وصل له</b> (المعلومات اللي جمعها)، و<b>شكل النتيجة</b> المطلوبة.'},
+        {t:'demo', id:'handoff'},
+        {t:'callout', kind:'warn', e:'🚫', x:'«كمّل انت» مش تسليم. الوكيل التاني مش قاعد في دماغ الأول، ومش شايف اللي هو شافه.'},
+        {t:'quiz', q:'وكيل جمع ٣ أسعار وعايز وكيل تاني يكتب المقارنة. إيه لازم يبعتله؟', opts:['«خد الملفات وكمّل»','الأسعار الثلاثة + روابطها + إن المطلوب جدول مقارنة بسطرين لكل سعر','ولا حاجة، هيفهم لوحده'], a:1, why:'المهمة + اللي وصل له + شكل النتيجة. كده الوكيل التاني مش محتاج يسأل ولا يخمّن.'}
+      ]
+    },
+    {
+      id: 'c1l7', n: 7, title: 'رئيس وفريق',
+      short: 'التقسيم والتجميع',
+      goal: 'هتعرف إزاي رئيس بيقسّم شغل كبير على وكلاء ويجمع النتيجة.',
+      blocks: [
+        {t:'p', x:'لما الطلب كبير، بيبقى فيه <b>رئيس</b> و<b>فريق</b>. الرئيس مبيعملش الشغل بنفسه، هو بيعمل ٤ حاجات:'},
+        {t:'list', items:[
+          ['✂️','يقسّم الطلب الكبير لمهام صغيرة.'],
+          ['📤','يدّي كل مهمة لواحد، ومعاها كل اللي محتاجه.'],
+          ['⏳','يستنى، ويسأل اللي اتأخر.'],
+          ['🧩','يجمع النتايج، يراجعها، ويرجع بتقرير واحد.']
+        ]},
+        {t:'p', x:'وفيه قاعدة مهمة: <b>كل واحد يعرف حدوده</b>. اللي بيجيب الأسعار مش هو اللي بيكتب الإعلان، ومحدش يعمل شغل التاني عشان ميحصلش لخبطة.'},
+        {t:'demo', id:'crew'},
+        {t:'callout', kind:'think', e:'🎯', x:'سؤال تسأله لنفسك دايمًا: لو واحد من الفريق غلط، مين اللي هيلاحظ؟ لو الإجابة «محدش»، يبقى محتاج حكم أو مراجع.'},
+        {t:'quiz', q:'مهمة: تجهيز رحلة يوم الجمعة لـ٦ أصحاب. إيه أحسن تقسيم؟', opts:['وكيل واحد يعمل كل حاجة','وكيل يجيب الجو والأسعار، ووكيل يجمع موافقة الأصحاب، ووكيل يرتب الجدول، ورئيس يجمع','١٠ وكلاء كل واحد يدور على حاجة'], a:1, why:'تقسيم واضح، كل واحد له شغلة محددة، ورئيس بيجمع. عشرة وكلاء من غير تقسيم = فوضى.'}
+      ]
+    },
+    {
+      id: 'c1l8', n: 8, title: 'مشروعك الأول',
+      short: 'خطّط يوم كامل بفريق من ٣ وكلاء',
+      goal: 'هتكتب انت خطة كاملة، وتشوفها بتتجمّع قدامك.',
+      blocks: [
+        {t:'p', x:'دلوقتي دورك. هتخطط <b>يوم كامل</b> بفريق من ٣ وكلاء. اختار المهام، وحدد أدوات كل واحد، وشوف الخطة بتطلع إزاي.'},
+        {t:'p', x:'مش مطلوب تكون مثالي. مطلوب تكون <b>واضح</b>: كل وكيل يعرف هو بيعمل إيه، وبإيه، وبيرجع بإيه.'},
+        {t:'demo', id:'project'},
+        {t:'callout', kind:'tip', e:'✅', x:'لو قدرت تكتب لأي مهمة: مين بيعملها، وبإيه، وبيرجع بإيه، يبقى انت فهمت الكورس الأول كله.'},
+        {t:'quiz', q:'إيه أهم حاجة في خطة الفريق؟', opts:['إن الفريق يكون كبير','إن كل مهمة ليها صاحب، وأداة، وشكل نتيجة','إن كل الوكلاء يعملوا كل حاجة مع بعض'], a:1, why:'الوضوح أهم من العدد. مهمة من غير صاحب = مهمة مش هتتعمل.'}
+      ]
+    },
+    {
+      id: 'c1q', n: 9, title: 'اختبار الكورس الأول', short: '٦ أسئلة على اللي اتعلمته', quizOnly: true,
+      goal: 'اختبار قصير: لو عدّيته، انت جاهز للكورس التاني.',
+      blocks: [
+        {t:'quiz', q:'١) إيه الفرق الأساسي بين الشات والوكيل؟', opts:['الوكيل أسرع','الوكيل عنده هدف وخطوات وأدوات بيشتغل بيها','الشات مش بيفهم'], a:1, why:'الفرق في العمل: هدف + خطوات + أدوات.'},
+        {t:'quiz', q:'٢) إيه اللي مش من مكونات الهدف الواضح؟', opts:['المطلوب بالظبط','إمتى','لون الخط'], a:2, why:'الهدف: إيه، إمتى، وشكل النتيجة. اللون مش مهم.'},
+        {t:'quiz', q:'٣) الأداة بتعمل إيه؟', opts:['بتخلي الوكيل يعمل حاجة في العالم الحقيقي','بتخلي الوكيل أذكى','بتشيل الحاجة للتاريخ'], a:0, why:'الأداة إيد الوكيل: يفتح، يحسب، يقرا، يكتب.'},
+        {t:'quiz', q:'٤) ترتيب الحلقة الصح؟', opts:['جرّب ← فكّر ← عدّل ← شوف','فكّر ← جرّب ← شوف ← عدّل','شوف ← فكّر ← جرّب'], a:1, why:'فكّر، جرّب، شوف النتيجة، عدّل. وبعدها تلف تاني.'},
+        {t:'quiz', q:'٥) تقرير الوكيل لازم يكون فيه إيه؟', opts:['كلمة «خلصت»','عملت إيه + لقيت إيه + منين + إيه الناقص','اعتذار'], a:1, why:'التقرير = شغل + نتيجة + دليل + نقص.'},
+        {t:'quiz', q:'٦) الرئيس في الفريق بيعمل إيه؟', opts:['يعمل كل المهام بنفسه','يقسّم، يوزّع، يستنى، يجمع ويراجع','يجلس يشجع'], a:1, why:'التقسيم والتجميع والمراجعة. ده شغل الرئيس.'}
+      ]
+    }
+  ]
+},
+{
+  id: 'c2',
+  title: 'فريق شغال',
+  sub: 'مشاريع صغيرة: حكم، مكتبة، بحث، وخدمة عملاء',
+  icon: '🏗️',
+  lessons: [
+    {
+      id: 'c2l1', n: 1, title: 'حكم في النص',
+      short: 'وكيلين بيلعبوا، وتالت بيراجع',
+      goal: 'هتشوف بنفسك ليه الفريق محتاج واحد يراجع.',
+      blocks: [
+        {t:'p', x:'أسهل طريقة تفهم بيها الفريق: تشوفه بعينك. هنا فيه وكيلين بيلعبوا إكس-أو، وفيهم <b>حكم</b> تالت شغله إنه يراجع كل حركة قبل ما تتحسب.'},
+        {t:'p', x:'الحكم مش بيلعب. الحكم بيسأل سؤالين بس: الحركة دي مسموحة؟ والنتيجة دي صح؟'},
+        {t:'demo', id:'ttt'},
+        {t:'callout', kind:'think', e:'⚖️', x:'الحكم هو اللي بيمنع «الوكيل اللي بيغش»: وكيل يقولك «كسبت» وهو مش كاسب، أو «عملت» وهو معملش.'},
+        {t:'p', x:'وفي الشغل الحقيقي الحكم شكله حاجة من دول: اختبار بيمشي على الشغل، أو وكيل مراجع بيقرا النتيجة قبل ما تطلع، أو انت بنفسك بتبص قبل ما تدوس «تم».'},
+        {t:'quiz', q:'ليه بنحط حكم في النص؟', opts:['عشان يلعب معاهم','عشان يراجع الحركة والنتيجة قبل ما تتحسب','عشان يزود عدد الوكلاء'], a:1, why:'المراجعة المستقلة هي اللي بتمنع الغلط إنه يوصل لآخر الشغل.'}
+      ]
+    },
+    {
+      id: 'c2l2', n: 2, title: 'وكيل بيرد من كتاب',
+      short: 'البيانات مش الذاكرة',
+      goal: 'هتبني وكيل بيجاوب من مصدر عنده، مش من دماغه.',
+      blocks: [
+        {t:'p', x:'الوكيل مش لازم «يعرف» كل حاجة. الأأمن إنك تديله <b>كتاب</b> (بيانات)، وهو يدور فيه ويجيب اللي مكتوب بس.'},
+        {t:'p', x:'الفايدة كبيرة: الإجابة بتيجي معاها السطر اللي قالها. ولو السؤال مش في الكتاب، الوكيل يقول «مش موجود» بدل ما يخترع.'},
+        {t:'demo', id:'library'},
+        {t:'callout', kind:'warn', e:'🚨', x:'وكيل بيجاوب من دماغه في حاجة مهمة = خطر. السعر، والميعاد، والاسم، والقانون: كلهم لازم يكونوا من مصدر.'},
+        {t:'p', x:'جرّب تسأله حاجة مش في الكتاب. لاحظ إنه بيقول «مش لاقي»، ومش بيألّف. ده بالظبط اللي انت عايزه.'},
+        {t:'quiz', q:'الوكيل سُئل سؤال مش موجود في الكتاب. أحسن تصرف؟', opts:['يجاوب من دماغه','يقول «مش موجود عندي، محتاج المصدر»','يسكت'], a:1, why:'يقول مش موجود. السكوت مش إجابة، والتأليف أسوأ من الاتنين.'}
+      ]
+    },
+    {
+      id: 'c2l3', n: 3, title: 'وكيل بيدور في النت',
+      short: 'يدور، يفتح، ياخد اللي محتاجه، ويقول منين',
+      goal: 'هتشوف إزاي البحث بيتحول لمعلومة موثوقة.',
+      blocks: [
+        {t:'p', x:'البحث مش «افتح أول نتيجة». البحث ٤ خطوات: <b>اكتب كلمات</b>، <b>شوف النتايج</b>، <b>افتح الأحسن</b>، <b>خد الجملة اللي محتاجها وسيب الباقي</b>.'},
+        {t:'demo', id:'miniweb'},
+        {t:'p', x:'وآخر خطوة أهم من كلهم: <b>يقولك جاب المعلومة منين</b>. من غير المصدر، انت مش عارف تصدّق ولا لأ.'},
+        {t:'callout', kind:'tip', e:'🔍', x:'كلمات البحث بتفرق. «البركان» لوحدها وحشة. «إزاي بيحصل البركان للأطفال» بتوصل أسرع بكتير.'},
+        {t:'quiz', q:'إيه اللي لازم الوكيل يعمله بعد ما يلاقي المعلومة؟', opts:['يحفظها في دماغه وخلاص','يقولك المعلومة + المصدر اللي جابها منه','يكتبها بأسلوبه من غير مصدر'], a:1, why:'المعلومة من غير مصدر مش دليل، ومش ممكن تتأكد منها.'}
+      ]
+    },
+    {
+      id: 'c2l4', n: 4, title: 'أدوات كتير مع بعض',
+      short: 'وكيل بيستخدم أداة ورا أداة',
+      goal: 'هتعرف إزاي الوكيل بيربط نتيجة أداة بأداة تانية.',
+      blocks: [
+        {t:'p', x:'الأدوات بتبقى أقوى لما تشتغل ورا بعض. الوكيل بياخد نتيجة أداة، ويدخلها في الأداة اللي بعدها.'},
+        {t:'p', x:'مثال: عايز تعرف تنزل الملعب امتى. الوكيل: يجيب الجو ← يشوف جدولك ← يقارن ← يقولك أنسب ساعة.'},
+        {t:'demo', id:'chain'},
+        {t:'callout', kind:'think', e:'🔗', x:'كل خطوة بتاخد ناتج اللي قبلها. لو خطوة رجعت فاضية، اللي بعدها مش هتلاقي حاجة تشتغل عليها، فلازم يقولك.'},
+        {t:'quiz', q:'الوكيل جاب الجو وقال «مش واضح»، وعايز يكمل يقولك تنزل امتى. يعمل إيه؟', opts:['يكمل ويخمّن الجو','يقولك «مش عارف الجو، محتاج أشوفه من مصدر تاني»','يقولك الجو حلو'], a:1, why:'خطوة فشلت = يقول. التخمين في خطوة واحدة بيخرّب النتيجة كلها.'}
+      ]
+    },
+    {
+      id: 'c2l5', n: 5, title: 'لما الوكيل يغلط',
+      short: '٤ أخطاء و٤ علاجات',
+      goal: 'هتعرف أشهر أخطاء الوكلاء وإزاي تسدّها.',
+      blocks: [
+        {t:'p', x:'كل وكيل بيغلط. الشاطر مش اللي مش بيغلط، الشاطر اللي الغلط بيتمسك قبل ما يوصل.'},
+        {t:'demo', id:'errors'},
+        {t:'p', x:'لاحظ إن العلاج في الأربعة واحد في المعنى: <span class="hl">خلّي الوكيل يتأكد قبل ما يقول «تم»</span>، وخلّي عنده حد لما يعمل.'},
+        {t:'callout', kind:'warn', e:'🛡️', x:'أخطر غلط هو «بيكمل من غير تأكد»، لأنه مش بيبان. الشغل بيطلع شكله تمام، وفيه غلط مخبّي.'},
+        {t:'quiz', q:'الوكيل قال «بعتت الرسالة». إزاي تعرف إنه بعت فعلاً؟', opts:['تثق فيه','تسأله يشوف تأكيد الإرسال أو يقرا اللي اتبعت','تبعت تاني'], a:1, why:'النتيجة لازم تيجي من الحاجة نفسها (تأكيد، سجل)، مش من كلام الوكيل عن نفسه.'}
+      ]
+    },
+    {
+      id: 'c2l6', n: 6, title: 'مشروعك النهائي',
+      short: 'مكتبة المدرسة: ٣ وكلاء وطلب واحد',
+      goal: 'هتشغّل فريق كامل على طلب حقيقي وتشوفه بيعمل إيه.',
+      blocks: [
+        {t:'p', x:'آخر مشروع: <b>مكتبة المدرسة</b>. الطلبة بيسألوا أسئلة، وفيه ٣ وكلاء:'},
+        {t:'list', items:[
+          ['📥','المستقبِل: يفهم الطلب ويحوّله لسؤال واضح.'],
+          ['🔎','الباحث: يدور في كتالوج المكتبة ويرجع بالكتاب والسطر.'],
+          ['✍️','الكاتب: يكتب الرد بأسلوب كويس، ويحط المصدر.']
+        ]},
+        {t:'demo', id:'desk'},
+        {t:'p', x:'لاحظ إن كل وكيل عنده <b>حدود</b>: المستقبِل مش بيدور، والباحث مش بيكتب، والكاتب مش بيألّف معلومة من عنده.'},
+        {t:'callout', kind:'tip', e:'🏁', x:'خلّصت الكورسين. لو قدرت تشرح لحد تاني: وكيل، هدف، أداة، حلقة، تقرير، تسليم، رئيس، حكم — يبقى انت فاهم الموضوع كله.'},
+        {t:'quiz', q:'مين في الفريق ده اللي المفروض يقول «مش لاقي الكتاب»؟', opts:['المستقبِل','الباحث','الكاتب'], a:1, why:'الباحث هو اللي بيدور، فهو اللي بيعرف النتيجة. والكاتب بعدها بيكتب «مش لاقيينه» بأسلوب كويس.'},
+        {t:'quiz', q:'إيه أهم درس في الكورس التاني؟', opts:['الوكلاء بيعرفوا كل حاجة','الوكيل محتاج مصدر، ومحتاج مراجع، ومحتاج يعرف حدوده','كل ما الوكلاء يزيدوا يبقى أحسن'], a:1, why:'مصدر + مراجعة + حدود. ده اللي بيخلي الفريق ينفع تثق فيه.'}
+      ]
+    }
+  ]
+}
+];
+</script>
+<script>/* ============ helpers ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = n => String(n).replace(/[0-9]/g, d => AR[+d]);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const KEY = 'agents-course-v1';
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || { done: {}, name: '' }; }
+  catch (e) { return { done: {}, name: '' }; }
+}
+function saveProgress(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
+let PROGRESS = loadProgress();
+const isDone = id => !!PROGRESS.done[id];
+function markDone(id) { PROGRESS.done[id] = true; saveProgress(PROGRESS); }
+function allLessons() { return COURSES.flatMap(c => c.lessons); }
+function courseProgress(c) {
+  const done = c.lessons.filter(l => isDone(l.id)).length;
+  return { done, total: c.lessons.length, pct: Math.round(done / c.lessons.length * 100) };
+}
+function lessonById(id) {
+  for (const c of COURSES) { const l = c.lessons.find(x => x.id === id); if (l) return { c, l }; }
+  return null;
+}
+
+/* step player: appends lines one by one */
+async function playSteps(box, steps, delay = 550) {
+  box.innerHTML = '';
+  for (let i = 0; i < steps.length; i++) {
+    const s = steps[i];
+    const d = document.createElement('div');
+    d.className = 'step' + (s.cls ? ' ' + s.cls : '');
+    d.innerHTML = `<div class="n">${s.n != null ? s.n : i + 1}</div><div>${s.text}</div>`;
+    box.appendChild(d);
+    await sleep(s.wait || delay);
+  }
+}
+
+/* ============ router ============ */
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const parts = h.split('/').filter(Boolean);
+  window.scrollTo(0, 0);
+  if (parts[0] === 'c' && parts[1]) return renderCourse(parts[1]);
+  if (parts[0] === 'l' && parts[1]) return renderLesson(parts[1]);
+  if (parts[0] === 'cert') return renderCert();
+  return renderHome();
+}
+window.addEventListener('hashchange', route);
+
+/* ============ views ============ */
+function renderHome() {
+  const cards = COURSES.map(c => {
+    const p = courseProgress(c);
+    return `<a class="course-card ${c.id === 'c2' ? 'c2' : ''}" href="#/c/${c.id}">
+      <span class="num">${c.icon} كورس ${c.id === 'c1' ? '١' : '٢'}</span>
+      <h2>${c.title}</h2>
+      <p>${c.sub}</p>
+      <div class="bar"><i style="width:${p.pct}%"></i></div>
+      <div class="progress-line"><span>${ar(p.done)} من ${ar(p.total)} دروس</span><span>${p.pct}%</span></div>
+    </a>`;
+  }).join('');
+  const total = allLessons().length;
+  const done = allLessons().filter(l => isDone(l.id)).length;
+  $('#app').innerHTML = `
+    <section class="hero">
+      <div class="kicker">كورسين قصيرين · من ١٢ سنة وطالع</div>
+      <h1>فريق الوكلاء</h1>
+      <p>البرنامج الذكي اللي بياخد هدف، ويقسّمه خطوات، ويستخدم أدوات، ويشتغل لوحده — اسمه <b>وكيل</b>.</p>
+      <p>في الكورسين دول هتبني وكيل، وتخليه يستخدم أدوات، وتخلي وكيلين يتكلموا، وبعدها فريق كامل يشتغل على مشروع حقيقي.</p>
+      <div class="demo-strip">
+        <b>🎮 كله تجربة، مش كلام</b>
+        <span>كل درس فيه حاجة تدوس عليها وتشوفها بعينك. مفيش تسجيل، مفيش حساب، وشغال من غير نت.</span>
+        <div class="row">
+          <span class="chip">${ar(total)} درس</span>
+          <span class="chip">١٤ تجربة تفاعلية</span>
+          <span class="chip">خلصت ${ar(done)} درس</span>
+        </div>
+      </div>
+    </section>
+    ${cards}
+    <a class="course-card" href="#/cert" style="text-align:center">
+      <div style="font-size:30px">🏅</div>
+      <h2 style="font-size:19px">شهادتك</h2>
+      <p style="margin:0">اكتب اسمك، وخد شهادة إتمام</p>
+    </a>
+    <div class="footer">اتعملت مخصوص ليك · بتشتغل على الموبايل ومن غير نت</div>`;
+}
+
+function renderCourse(cid) {
+  const c = COURSES.find(x => x.id === cid);
+  if (!c) return renderHome();
+  const p = courseProgress(c);
+  const items = c.lessons.map(l => `
+    <li class="${isDone(l.id) ? 'done' : ''}">
+      <a href="#/l/${l.id}">
+        <span class="st">${isDone(l.id) ? '✓' : ar(l.n)}</span>
+        <span class="t"><b>${l.title}</b><small>${l.short}</small></span>
+        <span>›</span>
+      </a>
+    </li>`).join('');
+  $('#app').innerHTML = `
+    <div class="crumb"><a href="#/">الرئيسية</a> <span>›</span> <span>${c.title}</span></div>
+    <section class="lesson-head">
+      <h1>${c.icon} ${c.title}</h1>
+      <p style="color:var(--muted);margin:0 0 10px">${c.sub}</p>
+      <div class="bar"><i style="width:${p.pct}%"></i></div>
+      <div class="progress-line"><span>${ar(p.done)} من ${ar(p.total)}</span><span>${p.pct}%</span></div>
+    </section>
+    <ul class="lessonlist">${items}</ul>
+    <a class="btn blue" style="display:block;text-align:center;text-decoration:none" href="#/l/${c.lessons[0].id}">ابدأ من الأول</a>`;
+}
+
+function renderLesson(lid) {
+  const found = lessonById(lid);
+  if (!found) return renderHome();
+  const { c, l } = found;
+  const idx = c.lessons.indexOf(l);
+  const prev = c.lessons[idx - 1], next = c.lessons[idx + 1];
+
+  let html = `<div class="crumb"><a href="#/">الرئيسية</a> <span>›</span> <a href="#/c/${c.id}">${c.title}</a> <span>›</span> <span>درس ${ar(l.n)}</span></div>
+    <section class="lesson-head">
+      <h1>${l.title}</h1>
+      <div class="goal"><b>هتطلع من هنا وإنت عارف:</b> ${l.goal}</div>
+    </section>`;
+
+  l.blocks.forEach((b, i) => { html += renderBlock(b, lid + '-' + i); });
+
+  html += `<div class="lessonnav">
+      ${prev ? `<a class="btn ghost" style="text-decoration:none" href="#/l/${prev.id}">‹ السابق</a>` : `<a class="btn ghost" style="text-decoration:none" href="#/c/${c.id}">‹ الكورس</a>`}
+      ${next ? `<a class="btn blue" style="text-decoration:none" href="#/l/${next.id}">التالي ›</a>` : `<a class="btn green" style="text-decoration:none" href="#/cert">شهادتك ›</a>`}
+    </div>
+    <button class="btn ${isDone(l.id) ? 'ghost' : 'orange'} donebtn" id="markDone">${isDone(l.id) ? '✓ الدرس ده خلصته' : 'خلّصت الدرس ده'}</button>`;
+
+  $('#app').innerHTML = html;
+  l.blocks.forEach((b, i) => { if (b.t === 'demo') mountDemo(b.id, $('#d-' + lid + '-' + i)); });
+  $('#markDone').addEventListener('click', () => {
+    markDone(l.id);
+    const btn = $('#markDone');
+    btn.className = 'btn ghost donebtn';
+    btn.textContent = '✓ الدرس ده خلصته';
+    if (next) location.hash = '#/l/' + next.id;
+  });
+}
+
+function renderBlock(b, uid) {
+  switch (b.t) {
+    case 'p': return `<div class="block"><p>${b.x}</p></div>`;
+    case 'big': return `<div class="block"><div class="big">${b.x}</div></div>`;
+    case 'list': return `<div class="block"><ul class="clean">${b.items.map(([e, x]) => `<li><span class="e">${e}</span><span>${x}</span></li>`).join('')}</ul></div>`;
+    case 'callout': return `<div class="block"><div class="callout ${b.kind}"><span class="e">${b.e}</span><div><p>${b.x}</p></div></div></div>`;
+    case 'demo': return `<div class="demo" id="d-${uid}"></div>`;
+    case 'quiz': return quizHTML(b, uid);
+    default: return '';
+  }
+}
+
+function quizHTML(b, uid) {
+  return `<div class="demo quizbox" data-uid="${uid}">
+    <div class="demo-title">✅ سؤال سريع</div>
+    <p style="font-weight:700;margin:6px 0 10px">${b.q}</p>
+    <div class="opts">${b.opts.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
+    <div class="fb" id="fb-${uid}"></div>
+  </div>`;
+}
+document.addEventListener('click', e => {
+  const opt = e.target.closest('.opt');
+  if (!opt) return;
+  const box = opt.closest('.quizbox');
+  const uid = box.dataset.uid;
+  const b = findQuiz(uid);
+  if (!b) return;
+  const i = +opt.dataset.i;
+  $$('.opt', box).forEach(o => o.classList.remove('pick'));
+  opt.classList.add('pick');
+  const fb = $('#fb-' + uid);
+  if (i === b.a) {
+    opt.classList.add('right');
+    fb.className = 'fb show good';
+    fb.innerHTML = '<b>صح 👏</b> ' + b.why;
+  } else {
+    opt.classList.add('wrong');
+    fb.className = 'fb show bad';
+    fb.innerHTML = '<b>مش دي.</b> ' + b.why;
+  }
+});
+function findQuiz(uid) {
+  const [lid, idx] = [uid.slice(0, uid.lastIndexOf('-')), +uid.slice(uid.lastIndexOf('-') + 1)];
+  const f = lessonById(lid);
+  return f ? f.l.blocks[idx] : null;
+}
+
+function renderCert() {
+  const total = allLessons().length;
+  const done = allLessons().filter(l => isDone(l.id)).length;
+  const c1 = courseProgress(COURSES[0]), c2 = courseProgress(COURSES[1]);
+  $('#app').innerHTML = `
+    <div class="crumb"><a href="#/">الرئيسية</a> <span>›</span> <span>شهادة</span></div>
+    <section class="lesson-head"><h1>🏅 شهادتك</h1>
+      <p style="color:var(--muted)">اكتب اسمك، والشهادة بتتحفظ على جهازك.</p></section>
+    <div class="demo">
+      <label style="font-weight:800;font-size:15px">اسمك</label>
+      <input type="text" id="certName" placeholder="اكتب اسمك هنا" value="${esc(PROGRESS.name || '')}">
+      <div class="btnrow"><button class="btn orange" id="printCert">اطبع أو احفظ صورة</button></div>
+    </div>
+    <div class="cert" id="certBox">
+      <div style="font-size:34px">🏅</div>
+      <small>شهادة إتمام</small>
+      <h2>كورسي «فريق الوكلاء»</h2>
+      <div class="name" id="certNameOut">${esc(PROGRESS.name || 'اسمك هنا')}</div>
+      <div style="font-size:15px;color:#444;line-height:2">
+        ${c1.done === c1.total ? '✅' : '⬜'} الكورس الأول «الوكيل الواحد» — خلّصت ${ar(c1.done)} من ${ar(c1.total)} دروس<br>
+        ${c2.done === c2.total ? '✅' : '⬜'} الكورس التاني «فريق شغال» — خلّصت ${ar(c2.done)} من ${ar(c2.total)} دروس
+      </div>
+      <div style="margin-top:14px" class="badge">خلّصت ${ar(done)} من ${ar(total)} درس</div>
+      <div style="margin-top:18px;font-size:13px;color:#888">اتعلمت: وكيل · هدف · أداة · حلقة · تقرير · تسليم · رئيس · حكم · مصدر · حدود</div>
+    </div>
+    <div class="footer">الشهادة دي بتتحفظ على جهازك، ومش محتاجة نت.</div>`;
+  $('#certName').addEventListener('input', e => {
+    PROGRESS.name = e.target.value; saveProgress(PROGRESS);
+    $('#certNameOut').textContent = e.target.value || 'اسمك هنا';
+  });
+  $('#printCert').addEventListener('click', () => window.print());
+}
+
+/* ============ demos ============ */
+const DEMOS = {};
+
+/* 1. chat vs agent */
+DEMOS.chatvsagent = root => {
+  root.innerHTML = `
+    <div class="demo-title">💬 شات مقابل 🤖 وكيل</div>
+    <div class="demo-sub">نفس السؤال: «عايز أعرف ميعاد وأرخص تذكرة قطار بكرة الصبح».</div>
+    <div class="btnrow"><button class="btn blue" id="go">اسأل الاتنين</button></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="panel"><h4>💬 الشات</h4><div id="chatOut" style="min-height:60px;font-size:15px"></div></div>
+      <div class="panel"><h4>🤖 الوكيل</h4><div id="agentOut" style="min-height:60px"></div></div>
+    </div>`;
+  $('#go', root).addEventListener('click', async () => {
+    const c = $('#chatOut', root), a = $('#agentOut', root);
+    c.innerHTML = ''; a.innerHTML = '';
+    const p = document.createElement('div');
+    p.className = 'step';
+    p.innerHTML = '<div>«بص على موقع القطر، فيه قطارات الصبح. الأسعار بتختلف، فالأحسن تشوف بنفسك.»</div>';
+    c.appendChild(p);
+    await playSteps(a, [
+      { text: 'أفتح موقع القطر.' },
+      { text: 'أشوف مواعيد بكرة الصبح.' },
+      { text: 'أقارن الأسعار: ٤٥ / ٦٠ / ٧٥ جنيه.' },
+      { text: 'أختار الأرخص وأتأكد إنه متاح.', cls: 'ok' }
+    ]);
+    const r = document.createElement('div');
+    r.className = 'step ok';
+    r.innerHTML = '<div><b>النتيجة:</b> ٧:١٠ الصبح · ٤٥ جنيه · الرابط أهو.</div>';
+    a.appendChild(r);
+  });
+};
+
+/* 2. goal builder */
+DEMOS.goalbuilder = root => {
+  const parts = {
+    what: ['أعمل مشروع علوم', 'أجمع ٣ أفكار لمشروع علوم', 'أجمع ٣ أفكار لمشروع علوم، كل فكرة فيها اسمها والأدوات اللي محتاجها'],
+    when: ['في أي وقت', 'قبل يوم الخميس', 'قبل يوم الخميس الساعة ٨ بالليل'],
+    out: ['زي ما تيجي', 'مكتوبة في الشات', 'في جدول: فكرة / الأدوات / لينك']
+  };
+  const labels = { what: 'المطلوب', when: 'الوقت', out: 'شكل النتيجة' };
+  let sel = { what: 0, when: 0, out: 0 };
+  root.innerHTML = `
+    <div class="demo-title">🎯 بنّي هدف واضح</div>
+    <div class="demo-sub">اختار من كل سطر. شوف الهدف بيتغيّر إزاي.</div>
+    ${Object.keys(parts).map(k => `
+      <div style="margin:10px 0">
+        <div style="font-weight:800;font-size:14px;color:var(--muted);margin-bottom:6px">${labels[k]}</div>
+        <div class="grid2">${parts[k].map((o, i) => `<button class="pickable ${i === 0 ? 'on' : ''}" data-k="${k}" data-i="${i}">${o}</button>`).join('')}</div>
+      </div>`).join('')}
+    <div class="panel" style="margin-top:14px"><h4>الهدف دلوقتي</h4>
+      <div id="goalOut" style="font-weight:800;font-size:17px;line-height:1.8"></div>
+      <div class="bar" style="margin-top:10px"><i id="meter" style="width:0"></i></div>
+      <div id="verdict" style="font-size:14px;color:var(--muted);margin-top:6px"></div>
+    </div>`;
+  const draw = () => {
+    $('#goalOut', root).textContent = `${parts.what[sel.what]}، ${parts.when[sel.when]}، ${parts.out[sel.out]}.`;
+    const score = [sel.what, sel.when, sel.out].filter((v, i) => v === 2).length;
+    const pct = [33, 66, 100][score];
+    $('#meter', root).style.width = pct + '%';
+    $('#verdict', root).textContent = score === 3
+      ? '✅ هدف واضح: الوكيل يعرف يعمل إيه، وامتى، وبيرجع بإيه.'
+      : score === 2 ? 'قربت. فيه حاجة واحدة لسه غامضة.'
+      : score === 1 ? 'نص واضح. الغامض هو اللي بيضيّع الشغل.'
+      : '🌫️ غامض خالص. الوكيل هيسألك أو هيخمّن — والاتنين مش حلوين.';
+  };
+  root.addEventListener('click', e => {
+    const b = e.target.closest('.pickable');
+    if (!b) return;
+    const k = b.dataset.k;
+    sel[k] = +b.dataset.i;
+    $$(`.pickable[data-k="${k}"]`, root).forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    draw();
+  });
+  draw();
+};
+
+/* 3. tool picker */
+DEMOS.toolpicker = root => {
+  const mission = 'المهمة: «اعرف الجو بكرة، وقولي أنزل الملعب ولا لأ».';
+  const tools = [
+    { id: 'weather', e: '☁️', n: 'أداة الجو' },
+    { id: 'cal', e: '📅', n: 'جدول مذاكرتك' },
+    { id: 'calc', e: '🧮', n: 'آلة حاسبة' },
+    { id: 'music', e: '🎵', n: 'تشغيل موسيقى' },
+    { id: 'trans', e: '🌐', n: 'ترجمة' },
+    { id: 'msg', e: '💬', n: 'إرسال رسالة' }
+  ];
+  const need = ['weather', 'cal'];
+  root.innerHTML = `
+    <div class="demo-title">🦾 اختار أدوات الوكيل</div>
+    <div class="demo-sub">${mission} دوس على الأدوات اللي هيدّيها للوكيل، وبعدين شغّله.</div>
+    <div class="grid2" style="grid-template-columns:1fr 1fr">${tools.map(t => `<button class="pickable" data-id="${t.id}"><span class="e">${t.e}</span>${t.n}</button>`).join('')}</div>
+    <div class="btnrow"><button class="btn orange" id="run">شغّل الوكيل</button></div>
+    <div class="panel" id="out" style="display:none"></div>`;
+  const picked = new Set();
+  root.addEventListener('click', e => {
+    const b = e.target.closest('.pickable');
+    if (!b) return;
+    const id = b.dataset.id;
+    if (picked.has(id)) { picked.delete(id); b.classList.remove('on'); }
+    else { picked.add(id); b.classList.add('on'); }
+  });
+  $('#run', root).addEventListener('click', async () => {
+    const out = $('#out', root);
+    out.style.display = 'block';
+    const missing = need.filter(n => !picked.has(n));
+    if (missing.length) {
+      await playSteps(out, [
+        { text: 'أنا معايا ' + (picked.size ? [...picked].map(id => tools.find(t => t.id === id).n).join(' و ') : 'ولا أداة') + '.', cls: 'bad' },
+        { text: 'مش قادر أعرف الجو (' + (picked.has('weather') ? 'أعرفه' : 'مفيش أداة جو') + ')، ومش شايف جدولك (' + (picked.has('cal') ? 'شايفه' : 'مفيش جدول') + ').', cls: 'bad' },
+        { text: 'النتيجة: مش هقدر أقرر. محتاج الأداة الناقصة.', cls: 'bad' }
+      ]);
+      return;
+    }
+    await playSteps(out, [
+      { text: 'أفتح أداة الجو: بكرة ٣٢° وشمس، والرطوبة عالية.' },
+      { text: 'أقرا جدولك: فاضي من ٤ لـ٦ العصر.' },
+      { text: 'أقارن: الجو حر، لكن ٥ العصر أهدى شوية.' },
+      { text: 'قراري: انزل ٥ ونص، وخد مياه. لو الرطوبة زادت، خلّيها بكرة الصبح.', cls: 'ok' }
+    ]);
+  });
+};
+
+/* 4. loop */
+DEMOS.loopdemo = root => {
+  root.innerHTML = `
+    <div class="demo-title">🔁 الحلقة</div>
+    <div class="demo-sub">الهدف: «لاقي صفحة مدرسة النور الابتدائية على النت».</div>
+    <div class="btnrow"><button class="btn blue" id="go">شغّل الحلقة</button></div>
+    <div class="panel" id="out" style="display:none"></div>`;
+  $('#go', root).addEventListener('click', async () => {
+    const out = $('#out', root);
+    out.style.display = 'block';
+    await playSteps(out, [
+      { text: '<b>🧠 فكّر:</b> محتاج أدور على اسم المدرسة.' },
+      { text: '<b>🦾 جرّب:</b> بحثت بكلمة «مدرستي».' },
+      { text: '<b>👀 شوف:</b> نتايج ملهاش علاقة. فشلت.', cls: 'bad' },
+      { text: '<b>🔁 عدّل:</b> الكلمة غامضة. أجرّب الاسم كامل.' },
+      { text: '<b>🦾 جرّب:</b> «مدرسة النور الابتدائية».' },
+      { text: '<b>👀 شوف:</b> لقيتها، والصفحة فيها العنوان والتليفون.', cls: 'ok' },
+      { text: '<b>🛑 وقف:</b> وصلت. المحاولات: ٢ من ٥. هبعت التقرير.', cls: 'ok' }
+    ]);
+  });
+};
+
+/* 5. report picker */
+DEMOS.reportpicker = root => {
+  const cards = [
+    { id: 'a', good: false, txt: '«تمام، عملت اللي طلبته ✅»', why: 'مفيش أرقام، مفيش دليل، ومفيش حاجة تقدر تتأكد منها. لازم تسأله تاني — يبقى هو مضيّعش وقتك، بس شال الشغل من إيده ورجّعهولك.' },
+    { id: 'b', good: true, txt: '«لقيت ٣ أسعار: ٤٢٠ من موقع ب، ٤٥٠ من أ، ٤٨٠ من ج. الأرخص ٤٢٠. الروابط أهي. سعر ج مش واضح لو شامل التوصيل ولا لأ.»', why: 'فيه الأرقام، والأرخص، والدليل، وقال إيه اللي لسه مش واضح. انت تقدر تقرر من غير ما تسأل ولا سؤال.' }
+  ];
+  root.innerHTML = `
+    <div class="demo-title">📋 تقريرين — واحد بس ينفع</div>
+    <div class="demo-sub">دوس على التقرير اللي يخليك مرتاح.</div>
+    <div id="cards">${cards.map(c => `<button class="opt" data-id="${c.id}" style="line-height:1.9">${c.txt}</button>`).join('')}</div>
+    <div class="fb" id="fb"></div>`;
+  root.addEventListener('click', e => {
+    const b = e.target.closest('.opt');
+    if (!b) return;
+    const c = cards.find(x => x.id === b.dataset.id);
+    b.classList.add(c.good ? 'right' : 'wrong');
+    const fb = $('#fb', root);
+    fb.className = 'fb show ' + (c.good ? 'good' : 'bad');
+    fb.innerHTML = '<b>' + (c.good ? 'ده التقرير الصح 👏' : 'ده اللي بيضيّع وقتك') + '</b> ' + c.why;
+  });
+};
+
+/* 6. handoff */
+DEMOS.handoff = root => {
+  const chips = [
+    { id: 1, ok: true, txt: 'المهمة: اكتب جدول مقارنة للأسعار اللي تحت.' },
+    { id: 2, ok: true, txt: 'اللي وصلت له: ٣ أسعار من ٣ مواقع + الروابط.' },
+    { id: 3, ok: true, txt: 'شكل النتيجة: جدول، سطرين لكل موقع.' },
+    { id: 4, ok: false, txt: 'كمّل انت اللي بدأته.' }
+  ];
+  root.innerHTML = `
+    <div class="demo-title">🤝 سلّم الشغل لوكيل تاني</div>
+    <div class="demo-sub">اختار الرسايل اللي لازم تدخل في التسليم، وبعدين ابعت.</div>
+    <div class="grid2" id="chips">${chips.map(c => `<button class="pickable" data-id="${c.id}" style="line-height:1.7">${c.txt}</button>`).join('')}</div>
+    <div class="btnrow"><button class="btn orange" id="send">ابعت التسليم</button></div>
+    <div class="panel" id="out" style="display:none"></div>`;
+  const picked = new Set();
+  root.addEventListener('click', e => {
+    const b = e.target.closest('.pickable');
+    if (!b) return;
+    const id = +b.dataset.id;
+    if (picked.has(id)) { picked.delete(id); b.classList.remove('on'); }
+    else { picked.add(id); b.classList.add('on'); }
+  });
+  $('#send', root).addEventListener('click', async () => {
+    const out = $('#out', root);
+    out.style.display = 'block';
+    const hasBad = picked.has(4);
+    const hasAll = [1, 2, 3].every(i => picked.has(i));
+    if (hasAll && !hasBad) {
+      await playSteps(out, [
+        { text: '«وصلني. عندي المهمة والأسعار وشكل النتيجة. مش محتاج أسأل حاجة.»', cls: 'ok' },
+        { text: '«بدأت: بجهّز الجدول وبكتب سطرين لكل موقع.»', cls: 'ok' }
+      ]);
+    } else {
+      const missing = [];
+      if (!picked.has(1)) missing.push('المهمة');
+      if (!picked.has(2)) missing.push('اللي وصلت له');
+      if (!picked.has(3)) missing.push('شكل النتيجة');
+      await playSteps(out, [
+        { text: hasBad ? '«كمّل انت»؟ أكمل إيه؟ أنا مش شايف اللي انت شفته.' : 'وصلني ناقص: ' + missing.join(' و ') + '.', cls: 'bad' },
+        { text: '«هسألك أسئلة لحد ما أفهم — وده وقت ضايع.»', cls: 'bad' }
+      ]);
+    }
+  });
+};
+
+/* 7. crew builder */
+DEMOS.crew = root => {
+  const candidates = [
+    { id: 'a', e: '☁️', n: 'وكيل الجو والأسعار', task: 'يجيب حالة الجو وأسعار الدخول.' },
+    { id: 'b', e: '📲', n: 'وكيل الموافقات', task: 'يسأل الـ٦ أصحاب ويجمع الردود.' },
+    { id: 'c', e: '🗓️', n: 'وكيل الجدول', task: 'يرتب اليوم: نروح امتى ونرجع امتى.' },
+    { id: 'd', e: '🛒', n: 'وكيل إعلان المتجر', task: 'يكتب إعلان لمنتج في متجر.' },
+    { id: 'e', e: '⚖️', n: 'وكيل المراجعة', task: 'يتأكد إن كل حاجة اتظبطت قبل ما ننزل.' }
+  ];
+  root.innerHTML = `
+    <div class="demo-title">🧩 كوّن فريق للرحلة</div>
+    <div class="demo-sub">الطلب: «رحلة يوم الجمعة لـ٦ أصحاب». اختار ٣ وكلاء بس.</div>
+    <div class="grid2" id="cand" style="grid-template-columns:1fr 1fr">${candidates.map(c => `<button class="pickable" data-id="${c.id}"><span class="e">${c.e}</span>${c.n}</button>`).join('')}</div>
+    <div class="btnrow"><button class="btn purple" id="run">شغّل الفريق</button></div>
+    <div class="panel" id="out" style="display:none"></div>`;
+  const picked = new Set();
+  root.addEventListener('click', e => {
+    const b = e.target.closest('.pickable');
+    if (!b) return;
+    const id = b.dataset.id;
+    if (picked.has(id)) { picked.delete(id); b.classList.remove('on'); return; }
+    if (picked.size >= 3) { return; }
+    picked.add(id); b.classList.add('on');
+  });
+  $('#run', root).addEventListener('click', async () => {
+    const out = $('#out', root);
+    out.style.display = 'block';
+    const list = [...picked].map(id => candidates.find(c => c.id === id));
+    if (list.length < 3) {
+      await playSteps(out, [{ text: 'الرئيس: محتاج ٣ وكلاء بالظبط عشان أقسم الشغل. ناقص ' + (3 - list.length) + '.', cls: 'bad' }]);
+      return;
+    }
+    const steps = [{ text: '<b>الرئيس:</b> الطلب كبير. هقسمه على ٣ وكلاء وأراجع في الآخر.' }];
+    list.forEach(a => steps.push({ text: `<b>${a.n}:</b> ${a.task}` }));
+    if (picked.has('d')) steps.push({ text: '<b>الرئيس:</b> «إعلان المتجر» مش من شغلنا النهاردة. مش هستخدمه.', cls: 'bad' });
+    if (!picked.has('e')) steps.push({ text: '<b>الرئيس:</b> مفيش مراجع. هبص أنا بنفسي في الآخر.', cls: 'bad' });
+    steps.push({ text: '<b>الرئيس (التقرير):</b> الجو ٢٨° · الأسعار ٤٠ جنيه للفرد · ٤ من ٦ وافقوا · الجدول: نتجمع ٩، نرجع ٦. ناقص: موافقة ٢.', cls: 'ok' });
+    await playSteps(out, steps);
+  });
+};
+
+/* 8. project builder */
+DEMOS.project = root => {
+  const tasks = ['يجيب الجو والأسعار', 'يجمع الموافقات', 'يرتب الجدول', 'يراجع كل حاجة', 'يكتب تقرير نهائي'];
+  const tools = ['النت والبحث', 'رسايل', 'الجدول/التقويم', 'آلة حاسبة', 'ملفات'];
+  root.innerHTML = `
+    <div class="demo-title">🛠️ مشروعك: خطة يوم كامل</div>
+    <div class="demo-sub">حدد لكل وكيل: بيعمل إيه، وبإيه، وبيرجع بإيه.</div>
+    <div id="rows">${[1, 2, 3].map(i => `
+      <div class="panel">
+        <h4>الوكيل ${ar(i)}</h4>
+        <div class="grid2" style="margin-bottom:8px">
+          <select class="pickable" data-r="${i}" data-t="task" style="padding:10px;border-radius:12px;border:2px solid var(--line);background:#fff;font-family:inherit;font-size:15px">
+            ${tasks.map(t => `<option>${t}</option>`).join('')}
+          </select>
+          <select class="pickable" data-r="${i}" data-t="tool" style="padding:10px;border-radius:12px;border:2px solid var(--line);background:#fff;font-family:inherit;font-size:15px">
+            ${tools.map(t => `<option>${t}</option>`).join('')}
+          </select>
+        </div>
+        <input type="text" data-r="${i}" data-t="out" placeholder="بيرجع بإيه؟ مثال: ٣ أسعار + الروابط">
+      </div>`).join('')}</div>
+    <div class="btnrow"><button class="btn green" id="build">شغّل الخطة</button></div>
+    <div class="panel" id="out" style="display:none"></div>`;
+  $('#build', root).addEventListener('click', async () => {
+    const rows = [1, 2, 3].map(i => ({
+      task: $(`select[data-r="${i}"][data-t="task"]`, root).value,
+      tool: $(`select[data-r="${i}"][data-t="tool"]`, root).value,
+      out: $(`input[data-r="${i}"][data-t="out"]`, root).value.trim()
+    }));
+    const out = $('#out', root);
+    out.style.display = 'block';
+    const steps = [{ text: '<b>الرئيس:</b> الهدف واضح. هوزّع ٣ مهام وأجمع في الآخر.' }];
+    rows.forEach((r, i) => steps.push({ text: `<b>الوكيل ${ar(i + 1)}:</b> ${r.task} — باستخدام ${r.tool} — ويرجع بـ: ${r.out || '⚠️ مش محدد'}` }));
+    const missing = rows.filter(r => !r.out).length;
+    steps.push({
+      text: missing ? `⚠️ فيه ${missing} وكيل مش محدد بيرجع بإيه. الرئيس هيضطر يسأله — وده وقت ضايع.` : '✅ كل وكيل عارف شغله وأداته وشكل نتيجته. الخطة جاهزة.',
+      cls: missing ? 'bad' : 'ok'
+    });
+    await playSteps(out, steps);
+    PROGRESS.plan = rows; saveProgress(PROGRESS);
+  });
+};
+
+/* 9. tic tac toe with judge */
+DEMOS.ttt = root => {
+  const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let b = Array(9).fill('');
+  let turn = 'X', over = false, log = [];
+  root.innerHTML = `
+    <div class="demo-title">⚖️ وكيلين + حكم</div>
+    <div class="demo-sub">X و O بيلعبوا. الحكم بيراجع كل حركة قبل ما تتحسب.</div>
+    <div class="ttt" id="board">${b.map((_, i) => `<div data-i="${i}"></div>`).join('')}</div>
+    <div class="btnrow"><button class="btn blue" id="step">دور واحد</button><button class="btn ghost" id="all">العب الماتش كله</button><button class="btn ghost" id="reset">من الأول</button></div>
+    <div class="panel" id="log" style="max-height:220px;overflow:auto"></div>`;
+  const draw = () => {
+    $$('#board div', root).forEach((d, i) => {
+      d.textContent = b[i] === 'X' ? '✕' : b[i] === 'O' ? '◯' : '';
+      d.className = b[i] === 'X' ? 'x' : b[i] === 'O' ? 'o' : '';
+    });
+  };
+  const addLog = (t, cls) => {
+    const d = document.createElement('div');
+    d.className = 'step' + (cls ? ' ' + cls : '');
+    d.innerHTML = `<div>${t}</div>`;
+    $('#log', root).appendChild(d);
+    $('#log', root).scrollTop = 9999;
+  };
+  const winner = () => {
+    for (const w of wins) if (b[w[0]] && b[w[0]] === b[w[1]] && b[w[1]] === b[w[2]]) return { p: b[w[0]], w };
+    return b.includes('') ? null : { p: 'draw' };
+  };
+  const pickX = () => {
+    if (!b[4]) return 4;
+    const c = [0, 2, 6, 8].filter(i => !b[i]);
+    if (c.length) return c[Math.floor(Math.random() * c.length)];
+    const e = b.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+    return e[Math.floor(Math.random() * e.length)];
+  };
+  const pickO = () => {
+    const e = b.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+    return e[Math.floor(Math.random() * e.length)];
+  };
+  const oneMove = () => {
+    if (over) return false;
+    const player = turn;
+    const i = player === 'X' ? pickX() : pickO();
+    // judge checks
+    if (i == null || b[i] !== '') { addLog('⚖️ الحكم: الحركة مش مسموحة — الخانة مشغولة. مرفوضة.', 'bad'); return false; }
+    b[i] = player;
+    draw();
+    addLog(`⚖️ الحكم: حركة ${player} في خانة ${i + 1} — مسموحة ✔`);
+    const w = winner();
+    if (w) {
+      over = true;
+      if (w.p === 'draw') addLog('⚖️ الحكم: تعادل. مفيش فايز.', 'ok');
+      else {
+        addLog(`⚖️ الحكم: ${w.p} كسب — تلاتة على خط واحد. النتيجة معتمدة.`, 'ok');
+        $$('#board div', root).forEach((d, k) => { if (w.w.includes(k)) d.classList.add('win'); });
+      }
+      return false;
+    }
+    turn = turn === 'X' ? 'O' : 'X';
+    return true;
+  };
+  $('#step', root).addEventListener('click', oneMove);
+  $('#all', root).addEventListener('click', () => { let guard = 0; while (!over && guard++ < 12) oneMove(); });
+  $('#reset', root).addEventListener('click', () => {
+    b = Array(9).fill(''); turn = 'X'; over = false; $('#log', root).innerHTML = ''; draw();
+  });
+  draw();
+};
+
+/* 10. library */
+DEMOS.library = root => {
+  const data = [
+    { k: ['بركان', 'براكين', 'البركان'], q: 'إزاي بيحصل البركان؟', a: 'البركان فتحة في الأرض، بتطلع منها صخور سايحة (اسمها لافا) وغازات. بيحصل لما الصخور السايحة تحت الأرض تلاقي طريق للخروج.', src: 'كتاب «كوكبنا» — صفحة ٢٤' },
+    { k: ['نحل', 'النحل', 'عسل'], q: 'النحل بيعمل عسل إزاي؟', a: 'النحل بيجمع رحيق الأزهار، ويحوّله في الخلية لعسل. خلية واحدة ممكن تعمل ٢٠ كيلو عسل في السنة.', src: 'كتاب «الحشرات» — صفحة ١٢' },
+    { k: ['فضاء', 'كواكب', 'المجموعة'], q: 'كام كوكب في المجموعة الشمسية؟', a: '٨ كواكب: عطارد، الزهرة، الأرض، المريخ، المشتري، زحل، أورانوس، نبتون.', src: 'كتاب «الفضاء» — صفحة ٦' },
+    { k: ['فراعنة', 'مصر', 'الهرم', 'أهرامات'], q: 'مين بنى الهرم؟', a: 'الأهرامات بناها المصريون القدماء، وأشهرها هرم خوفو في الجيزة، وعمره أكتر من ٤٥٠٠ سنة.', src: 'كتاب «مصر القديمة» — صفحة ٣' },
+    { k: ['ماء', 'الماء', 'مطر'], q: 'دورة الماء إيه؟', a: 'الشمس بتبخّر ماء البحر، البخار بيطلع لفوق ويعمل سحاب، السحاب بينزل مطر، والمطر يرجع للبحر والأنهار.', src: 'كتاب «كوكبنا» — صفحة ٨' }
+  ];
+  const asks = ['إزاي بيحصل البركان؟', 'كام كوكب في المجموعة الشمسية؟', 'إيه أسرع حيوان في العالم؟'];
+  root.innerHTML = `
+    <div class="demo-title">📚 وكيل المكتبة</div>
+    <div class="demo-sub">الوكيل ده معاه كتالوج صغير بس. بيسأل، بيدور، وبيرد من المكتوب — مش من دماغه.</div>
+    <div class="btnrow">${asks.map(q => `<button class="chip" data-q="${q}">${q}</button>`).join('')}</div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input type="text" id="q" placeholder="اكتب سؤالك...">
+      <button class="btn blue" id="ask" style="white-space:nowrap">اسأل</button>
+    </div>
+    <div class="panel" id="out" style="display:none"></div>`;
+  const ask = async q => {
+    if (!q.trim()) return;
+    const out = $('#out', root);
+    out.style.display = 'block';
+    out.innerHTML = '';
+    const words = q.trim();
+    const hit = data.find(d => d.k.some(k => words.includes(k)));
+    await playSteps(out, [{ text: `<b>🔎 بدور في الكتالوج عن:</b> «${esc(words)}»` }], 400);
+    if (!hit) {
+      await playSteps(out, [
+        { text: '<b>❌ مفيش نتيجة.</b> السؤال ده مش موجود في الكتالوج.', cls: 'bad' },
+        { text: 'الرد الصح: «مش موجود عندي، محتاج مصدر تاني». — مش تأليف.', cls: 'bad' }
+      ], 400);
+      return;
+    }
+    await playSteps(out, [
+      { text: `<b>📖 لقيت:</b> ${hit.a}`, cls: 'ok' },
+      { text: `<b>📍 المصدر:</b> ${hit.src}`, cls: 'ok' }
+    ], 450);
+  };
+  root.addEventListener('click', e => {
+    const c = e.target.closest('.chip');
+    if (c) { $('#q', root).value = c.dataset.q; ask(c.dataset.q); }
+  });
+  $('#ask', root).addEventListener('click', () => ask($('#q', root).value));
+};
+
+/* 11. mini web search */
+DEMOS.miniweb = root => {
+  const pages = [
+    { t: 'البراكين للأطفال', d: 'kidsgeo', s: 'البركان فتحة في القشرة الأرضية بتطلع منها لافا وغازات.', k: ['بركان', 'براكين', 'لافا'] },
+    { t: 'ليه البراكين بتحصل؟', d: 'sciencenet', s: 'سبب البراكين حركة الصفائح تحت الأرض، وده بيخلي الصخور السايحة تطلع.', k: ['بركان', 'براكين', 'سبب'] },
+    { t: 'أكبر بركان في العالم', d: 'wikikids', s: 'أكبر بركان في العالم هو مونا لوا في هاواي.', k: ['بركان', 'أكبر'] },
+    { t: 'طريقة عمل كيك الشوكولاتة', d: 'food', s: 'المكونات: دقيق، سكر، كاكاو، بيض، لبن.', k: ['كيك', 'طبخ'] }
+  ];
+  root.innerHTML = `
+    <div class="demo-title">🔍 وكيل بيدور في النت</div>
+    <div class="demo-sub">اكتب كلمة، شوف النتايج، وبعدين افتح الأحسن.</div>
+    <div style="display:flex;gap:8px">
+      <input type="text" id="q" value="بركان" placeholder="كلمات البحث">
+      <button class="btn blue" id="search" style="white-space:nowrap">دوّر</button>
+    </div>
+    <div id="res" style="margin-top:10px"></div>
+    <div class="panel" id="out" style="display:none"></div>`;
+  const search = () => {
+    const q = $('#q', root).value.trim();
+    const ranked = pages.map(p => ({ ...p, score: p.k.filter(k => q.includes(k)).length + (p.t.includes(q) ? 1 : 0) }))
+      .filter(p => p.score > 0).sort((a, b) => b.score - a.score);
+    const res = $('#res', root);
+    $('#out', root).style.display = 'none';
+    if (!ranked.length) { res.innerHTML = '<div class="callout warn"><span class="e">🤷</span><div><p>مفيش نتايج. الوكيل الشاطر يغيّر الكلمة أو يوسّعها.</p></div></div>'; return; }
+    res.innerHTML = ranked.map((p, i) => `
+      <button class="opt" data-i="${i}" style="text-align:right">
+        <div style="color:var(--blue);font-size:15px">${p.t}</div>
+        <div style="font-weight:400;font-size:14px;color:var(--muted)">${p.d}.example · ${p.s}</div>
+      </button>`).join('');
+    res.dataset.ranked = JSON.stringify(ranked);
+  };
+  $('#search', root).addEventListener('click', search);
+  root.addEventListener('click', async e => {
+    const b = e.target.closest('.opt');
+    if (!b || !$('#res', root).dataset.ranked) return;
+    const ranked = JSON.parse($('#res', root).dataset.ranked);
+    const p = ranked[+b.dataset.i];
+    if (!p) return;
+    const out = $('#out', root);
+    out.style.display = 'block';
+    await playSteps(out, [
+      { text: `<b>📂 فتحت:</b> ${p.t} (${p.d}.example)` },
+      { text: `<b>✂️ خدت اللي محتاجه:</b> ${p.s}` },
+      { text: `<b>📍 المصدر:</b> ${p.d}.example — والصفحة اتسابت زي ما هي.`, cls: 'ok' }
+    ], 450);
+  });
+  search();
+};
+
+/* 12. chain of tools */
+DEMOS.chain = root => {
+  root.innerHTML = `
+    <div class="demo-title">🔗 أداة ورا أداة</div>
+    <div class="demo-sub">السؤال: «أنزل الملعب امتى؟» — الوكيل بيستخدم أداتين ورا بعض.</div>
+    <div class="btnrow">
+      <button class="btn blue" id="ok">شغّل (الأداتين شغالين)</button>
+      <button class="btn ghost" id="fail">جرّب لما أداة الجو تفشل</button>
+    </div>
+    <div class="panel" id="out" style="display:none"></div>`;
+  const run = async fail => {
+    const out = $('#out', root);
+    out.style.display = 'block';
+    if (fail) {
+      await playSteps(out, [
+        { text: '<b>أداة ١ (الجو):</b> ❌ مفيش رد. مش عارف الجو.' },
+        { text: '<b>الوكيل:</b> مش هكمّل وأخمّن. الخطوة اللي بعدها مبنية على الجو.', cls: 'bad' },
+        { text: '<b>النتيجة:</b> «مش عارف الجو دلوقتي، محتاج مصدر تاني أو أسألك.»', cls: 'bad' }
+      ]);
+      return;
+    }
+    await playSteps(out, [
+      { text: '<b>أداة ١ (الجو):</b> بكرة ٣٠° · رطوبة ٧٠% · الشمس بتغيب ٦:١٥.' },
+      { text: '<b>أداة ٢ (جدولك):</b> فاضي من ٤ لـ٧ العصر.' },
+      { text: '<b>ربط:</b> أحسن وقت بعد ٥ ونص، والشمس بتغيب ٦:١٥ — يبقى ساعة كاملة لعب.' },
+      { text: '<b>النتيجة:</b> انزل ٥:٣٠، وخد مياه. لو الرطوبة زادت، الصبح أحسن.', cls: 'ok' }
+    ]);
+  };
+  $('#ok', root).addEventListener('click', () => run(false));
+  $('#fail', root).addEventListener('click', () => run(true));
+};
+
+/* 13. errors */
+DEMOS.errors = root => {
+  const items = [
+    { e: '🌀', t: 'بيخترع', d: 'يقولك معلومة مفيش مصدرها، بصوت واثق.', f: 'العلاج: «هات الدليل، أو قول مش عارف».' },
+    { e: '⏩', t: 'بيكمل من غير تأكد', d: 'بيفترض إن الخطوة نجحت ويمشي.', f: 'العلاج: «اتأكد من النتيجة الأول» — من الحاجة نفسها، مش من كلامه.' },
+    { e: '🔁', t: 'بيكرر نفس المحاولة', d: 'يجرّب نفس الطريقة ١٠ مرات وبيستنى نتيجة مختلفة.', f: 'العلاج: «غيّر الطريقة بعد محاولتين».' },
+    { e: '🚪', t: 'بيعدّي حدوده', d: 'بيعمل حاجة مش مسموح له بيها.', f: 'العلاج: «قايمة مسموح وممنوع» — وحدود على الأدوات.' }
+  ];
+  root.innerHTML = `
+    <div class="demo-title">🐞 دوس على الغلط تشوف علاجه</div>
+    <div class="demo-sub">أربع أخطاء بتتكرر مع كل الوكلاء تقريبًا.</div>
+    ${items.map((x, i) => `
+      <button class="opt" data-i="${i}" style="text-align:right">
+        <div style="font-weight:800">${x.e} ${x.t}</div>
+        <div style="font-weight:400;font-size:14px;color:var(--muted)">${x.d}</div>
+        <div class="fix" style="display:none;margin-top:8px;font-weight:800;color:var(--green);font-size:15px">${x.f}</div>
+      </button>`).join('')}`;
+  root.addEventListener('click', e => {
+    const b = e.target.closest('.opt');
+    if (!b) return;
+    const f = $('.fix', b);
+    const on = f.style.display === 'block';
+    f.style.display = on ? 'none' : 'block';
+    b.style.borderColor = on ? '' : 'var(--green)';
+  });
+};
+
+/* 14. library desk pipeline */
+DEMOS.desk = root => {
+  const cat = [
+    { k: ['فضاء', 'كوكب', 'كواكب'], t: 'الفضاء', line: '«الفضاء» — صفحة ٦: ٨ كواكب في المجموعة الشمسية.' },
+    { k: ['نحل', 'عسل'], t: 'الحشرات', line: '«الحشرات» — صفحة ١٢: النحل بيعمل العسل من رحيق الأزهار.' },
+    { k: ['بركان'], t: 'كوكبنا', line: '«كوكبنا» — صفحة ٢٤: البركان فتحة بتطلع منها لافا وغازات.' }
+  ];
+  const reqs = ['عايز كتاب عن الفضاء', 'فيه كتاب عن النحل؟', 'عايز كتاب عن الطبخ الصيني'];
+  root.innerHTML = `
+    <div class="demo-title">🏫 مكتبة المدرسة — ٣ وكلاء</div>
+    <div class="demo-sub">اختار طلب طالب وشوفه بيمشي في الفريق.</div>
+    <div class="btnrow">${reqs.map(q => `<button class="chip" data-q="${q}">${q}</button>`).join('')}</div>
+    <div class="panel" id="out" style="display:none"></div>`;
+  const run = async q => {
+    const out = $('#out', root);
+    out.style.display = 'block';
+    out.innerHTML = '';
+    const clean = q.replace(/[؟?]/g, '');
+    const hit = cat.find(c => c.k.some(k => clean.includes(k)));
+    await playSteps(out, [
+      { text: `<b>📥 المستقبِل:</b> الطالب بيسأل: «${clean}». السؤال بقى واضح: «فيه كتاب في الكتالوج عن ${clean.replace(/^(عايز|فيه)\s*(كتاب)?\s*(عن)?\s*/, '') || 'كده'}؟»` },
+      { text: '<b>📥 المستقبِل:</b> بسلم للباحث. أنا مش بدور.' },
+      hit
+        ? { text: `<b>🔎 الباحث:</b> لقيت: ${hit.line}`, cls: 'ok' }
+        : { text: '<b>🔎 الباحث:</b> دورت في الكتالوج كله. مفيش كتاب عن كده.', cls: 'bad' },
+      hit
+        ? { text: `<b>✍️ الكاتب:</b> «أهلاً! عندنا ${hit.t}. ${hit.line} تحب أحجزهولك؟» — المصدر مكتوب مع الرد.`, cls: 'ok' }
+        : { text: '<b>✍️ الكاتب:</b> «معلش، مفيش كتاب عندنا في الموضوع ده. ممكن نسأل مكتبة تانية؟» — ومش بيألّف كتاب من عنده.', cls: 'bad' }
+    ], 700);
+  };
+  root.addEventListener('click', e => {
+    const c = e.target.closest('.chip');
+    if (c) run(c.dataset.q);
+  });
+};
+
+/* ============ mount ============ */
+function mountDemo(id, root) {
+  if (!root) return;
+  const fn = DEMOS[id];
+  if (!fn) { root.innerHTML = '<div class="demo-sub">…</div>'; return; }
+  try { fn(root); } catch (e) { root.innerHTML = '<div class="demo-sub">حصل خطأ في التجربة.</div>'; }
+}
+
+/* ============ go ============ */
+route();
+</script>
+</body>
+</html>
